@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- HOME -->
+  <url>
+    <loc>https://tallerfantasma.com/</loc>
+    <priority>1.0</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <!-- PRODUCTOS (base) -->
+  <url>
+    <loc>https://tallerfantasma.com/productos</loc>
+    <priority>0.9</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <!-- PRODUCTOS: categoria/todos (tu redirect real) -->
+  <url>
+    <loc>https://tallerfantasma.com/productos/categoria/todos</loc>
+    <priority>0.8</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <url>
+    <loc>https://tallerfantasma.com/productos/categoria/impresion-3d</loc>
+    <priority>0.8</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <url>
+    <loc>https://tallerfantasma.com/productos/categoria/pintura-y-modelismo</loc>
+    <priority>0.8</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <url>
+    <loc>https://tallerfantasma.com/productos/categoria/repuestos-y-accesorios</loc>
+    <priority>0.8</priority>
+    <changefreq>daily</changefreq>
+  </url>
+
+  <!-- SERVICIOS -->
+  <url>
+    <loc>https://tallerfantasma.com/servicios</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- SOBRE NOSOTROS -->
+  <url>
+    <loc>https://tallerfantasma.com/sobre-nosotros</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- POLÍTICAS / TÉRMINOS -->
+  <url>
+    <loc>https://tallerfantasma.com/terminos-y-condiciones</loc>
+    <priority>0.2</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+
+  <url>
+    <loc>https://tallerfantasma.com/politicas-de-privacidad</loc>
+    <priority>0.2</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+
+  <!-- CONTACTO -->
+  <url>
+    <loc>https://tallerfantasma.com/contacto</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- COTIZADOR -->
+  <url>
+    <loc>https://tallerfantasma.com/cotizador-impresion-3d</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- BLOG (listado) -->
+  <url>
+    <loc>https://tallerfantasma.com/blog</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+
+  <!-- CONFIRMACION (normalmente NO indexar, lo dejo fuera a propósito) -->
+  <!-- /confirmacion -->
+
+  <!-- PRIVADAS / CHECKOUT (NO indexar) -->
+  <!-- /cuenta, /checkout, /auth, /error -->
+
+</urlset>

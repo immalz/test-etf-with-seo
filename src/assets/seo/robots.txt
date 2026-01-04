@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Privado / no SEO
+Disallow: /auth
+Disallow: /cuenta
+Disallow: /checkout
+Disallow: /confirmacion
+Disallow: /error
+
+# Evita indexar URLs con parámetros
+Disallow: /*?
+
+Sitemap: https://tallerfantasma.com/sitemap.xml

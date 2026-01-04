@@ -1,0 +1,46 @@
+.pagination {
+    width: max-content;
+    border-radius: 50px;
+    display: flex;
+    padding: 5px 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    justify-content: center;
+    margin: 0 auto;
+    margin-bottom: 20px;
+
+    li {
+        list-style: none;
+        margin: 0 5px;
+        line-height: 50px;
+    }
+
+    li.pageNumber {
+        width: 50px;
+        height: 50px;
+        text-align: center;
+    }
+
+    li a {
+        display: block;
+        text-decoration: none;
+        border-radius: 50px;
+        color: #777;
+        font-weight: 600;
+    }
+
+    li.pageNumber:hover a,
+    li.pageNumber.active a {
+        background-color: #333;
+        color: #ffffff;
+    }
+
+    li:first-child {
+        font-weight: 700;
+    }
+
+
+    &__nav a{
+        font-size: 20px;
+    }
+
+}

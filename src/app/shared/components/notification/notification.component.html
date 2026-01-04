@@ -1,0 +1,28 @@
+<div class="toast-container">
+  <div
+    class="toast"
+    *ngFor="let n of notificationService.notifications()"
+    [attr.data-id]="n.id"
+    [ngClass]="n.type"
+    [ngStyle]="n.color ? {'--toast-border': n.color} : {}"
+  >
+    <div class="icon"></div>
+    <div class="content">
+      <h4>
+        {{
+          n.type === 'success'
+            ? 'Éxito'
+            : n.type === 'error'
+            ? 'Error'
+            : n.type === 'info'
+            ? 'Información'
+            : n.type === 'warning'
+            ? 'Advertencia'
+            : 'Notificación'
+        }}
+      </h4>
+      <p>{{ n.message }}</p>
+    </div>
+    <span class="close" (click)="notificationService.fadeOutAndDismiss(n.id)">×</span>
+  </div>
+</div>

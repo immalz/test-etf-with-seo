@@ -1,0 +1,74 @@
+<header class="header" [class.header--blog]="isBlog">
+  <div class="header__toolbox">
+    <div class="logo" [routerLink]="['/']">
+      <img src="assets/icons/logo.svg" alt="Logo" />
+      <p>
+        <span>EL TALLER</span>
+        <span>FANTASMA</span>
+      </p>
+    </div>
+
+    <div class="search-bar">
+      <app-search-bar></app-search-bar>
+    </div>
+
+    <div class="user-actions">
+      <img [routerLink]="['/auth']" src="assets/icons/user.png" alt="Usuario" />
+
+      <div class="cart-icon" (click)="goToCart()">
+        <img src="assets/icons/shopping-cart.png" alt="carrito" />
+        <span class="cart-count">{{ cart.totalItems() || 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="header__menu">
+    <ul>
+      @for (item of menu; track item.route) {
+        <li
+        class="menu-item"
+        (mouseenter)="!isTouch() && item.children.length && open(item.label)"
+        (mouseleave)="!isTouch() && item.children.length && scheduleClose()"
+      >
+        @if (item.children.length) {
+          <a
+            class="menu-link"
+            href="#"
+            role="button"
+            (click)="onDropdownClick($event, item)"
+            [attr.aria-expanded]="openMenu() === item.label"
+          >
+            {{ item.label }}
+          </a>
+      
+          <div
+            class="submenu"
+            [class.submenu--open]="openMenu() === item.label"
+            (mouseenter)="!isTouch() && cancelClose()"
+            (mouseleave)="!isTouch() && scheduleClose()"
+          >
+            @for (sub of item.children; track sub.route) {
+              <a class="submenu__item" [routerLink]="sub.route" (click)="close()">
+                {{ sub.label }}
+              </a>
+            }
+          </div>
+        } @else {
+          <a
+            class="menu-link"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="close()"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </li>
+      
+      }
+    </ul>
+  </nav>
+  
+  
+</header>

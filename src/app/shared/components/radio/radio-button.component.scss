@@ -1,0 +1,109 @@
+@supports (-webkit-appearance: none) or (-moz-appearance: none) {
+    .radio-wrapper-13 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-content {
+        width: 100%;
+    }
+
+    .radio-text, .radio-price {
+        font-size: 14px;
+    }
+
+    .radio-text {
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+    }
+  
+    .radio-wrapper-13 input[type=radio] {
+      --active: #FA812F;
+      --active-inner: #fff;
+      --focus: 2px rgba(250, 128, 47, 0.3);
+      --border: #BBC1E1;
+      --border-hover: #FA812F;
+      --background: #fff;
+      --disabled: #F6F8FF;
+      --disabled-inner: #E1E6F9;
+  
+      -webkit-appearance: none;
+      -moz-appearance: none;
+  
+      width: 21px;
+      height: 21px;
+      margin: 0;
+      outline: none;
+      position: relative;
+      cursor: pointer;
+      border-radius: 50%;
+  
+      border: 1px solid var(--bc, var(--border));
+      background: var(--b, var(--background));
+  
+      transition:
+        background 0.3s,
+        border-color 0.3s,
+        box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+  
+    .radio-wrapper-13 input[type=radio]::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--active-inner);
+      opacity: var(--o, 0);
+      transform: scale(var(--s, 0.5));
+      transition:
+        opacity 0.2s ease,
+        transform 0.3s ease;
+    }
+  
+    .radio-wrapper-13 input[type=radio]:checked {
+      --b: var(--active);
+      --bc: var(--active);
+      --o: 1;
+      --s: 1;
+    }
+  
+    .radio-wrapper-13 input[type=radio]:hover:not(:checked):not(:disabled) {
+      --bc: var(--border-hover);
+    }
+  
+    .radio-wrapper-13 input[type=radio]:focus {
+      box-shadow: 0 0 0 var(--focus);
+    }
+  
+    .radio-wrapper-13 input[type=radio]:disabled {
+      --b: var(--disabled);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+  
+    .radio-wrapper-13 input[type=radio]:disabled:checked {
+      --b: var(--disabled-inner);
+      --bc: var(--border);
+    }
+  
+    .radio-wrapper-13 input[type=radio]:disabled + label {
+      cursor: not-allowed;
+    }
+  
+    .radio-wrapper-13 input[type=radio] + label {
+      display: inline-block;
+      cursor: pointer;
+      margin: 0;
+      line-height: 1;
+    }
+  }
+  
+  .radio-wrapper-13 *,
+  .radio-wrapper-13 *::before,
+  .radio-wrapper-13 *::after {
+    box-sizing: inherit;
+  }
+  

@@ -1,0 +1,22 @@
+<ng-container *ngIf="totalPages > 1">
+    <ul class="pagination">
+      <li class="pagination__nav">
+        <a class="prev"
+           (click)="prev()"
+           [class.disabled]="pageIndex === 0">&lt;</a>
+      </li>
+  
+      <li class="pageNumber"
+          *ngFor="let p of pages"
+          [class.active]="p === pageIndex">
+        <a (click)="goTo(p)">{{ p + 1 }}</a>
+      </li>
+  
+      <li class="pagination__nav">
+        <a class="next"
+           (click)="next()"
+           [class.disabled]="pageIndex >= totalPages - 1">&gt;</a>
+      </li>
+    </ul>
+  </ng-container>
+  

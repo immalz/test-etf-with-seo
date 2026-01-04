@@ -1,0 +1,23 @@
+<div class="radio-wrapper-13">
+    <input
+      type="radio"
+      [id]="data.id"
+      [name]="name"
+      [checked]="checked"
+      [disabled]="disabled"
+      (change)="onChange()"
+    />
+  
+    <label [for]="data.id" class="radio-content">
+      <div class="radio-text">
+        <strong>{{ data.label }}</strong>
+        <span>
+          {{ (data.price + extra) | currency:'S/' }}
+        </span>
+      </div>
+  
+      <div class="radio-price">
+        <span>{{ data.description }}</span>
+      </div>
+    </label>
+  </div>

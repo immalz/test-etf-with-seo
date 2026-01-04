@@ -1,0 +1,159 @@
+.dd {
+    position: relative;
+    display: inline-block;
+  
+    // === Trigger estilo tu header (limpio/pill) ===
+    &__trigger {
+      height: 40px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+  
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #fff;
+  
+      cursor: pointer;
+      font-weight: 600;
+      color: #111;
+  
+      transition: background .15s ease, box-shadow .15s ease, border-color .15s ease;
+  
+      &:hover {
+        background: rgba(0, 0, 0, 0.03);
+        box-shadow: 0 10px 26px rgba(0,0,0,.08);
+      }
+    }
+  
+    &__trigger-text {
+      font-size: 14px;
+      letter-spacing: .1px;
+    }
+  
+    &__chev {
+      opacity: .7;
+      font-size: 12px;
+      transform: translateY(-1px);
+    }
+  
+    // === Panel principal ===
+    &__panel {
+      position: absolute;
+      top: calc(100% + 12px);
+      z-index: 1000;
+  
+      min-width: 320px;
+      padding: 14px;
+  
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+    }
+  
+    &--right &__panel { right: 0; }
+    &:not(.dd--right) &__panel { left: 0; }
+  
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+  
+    // === Items ===
+    &__item {
+      position: relative;
+      border-radius: 14px;
+  
+      &:hover {
+        background: rgba(0,0,0,.05);
+      }
+  
+      // puente invisible entre panel y submenu (evita cierre por gap)
+      &--has-children::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -12px;
+        width: 12px;
+        height: 100%;
+      }
+    }
+  
+    // Link normal
+    &__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+      padding: 14px 14px;
+      border-radius: 14px;
+  
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+  
+      cursor: pointer;
+      user-select: none;
+    }
+  
+    &__link--disabled {
+      opacity: .45;
+      pointer-events: none;
+    }
+  
+    // Row (botón) para items con children
+    &__row {
+      width: 100%;
+      border: 0;
+      background: transparent;
+  
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+      padding: 14px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+  
+      font-weight: 600;
+      color: #111;
+      text-align: left;
+    }
+  
+    &__row-text {
+      font-size: 14px;
+    }
+  
+    &__arrow {
+      opacity: .65;
+      font-size: 18px;
+      transform: translateY(-1px);
+    }
+  
+    // === Submenu derecha ===
+    &__submenu {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      margin-left: 12px;
+  
+      min-width: 260px;
+      padding: 12px;
+  
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+    }
+  
+    &__item--child {
+      border-radius: 14px;
+  
+      &:hover {
+        background: rgba(0,0,0,.05);
+      }
+    }
+  }
+  

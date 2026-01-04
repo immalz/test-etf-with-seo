@@ -1,0 +1,126 @@
+.tf-select {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    width: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif;
+  
+    &__label {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #888;
+    }
+  
+    &__trigger {
+      width: 100%;
+      height: 45px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  
+      .tf-select__value {
+        color: #222;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 14px;
+      }
+  
+      .tf-select__icon {
+        color: #FA812F;
+        transition: transform 0.18s ease;
+        transform-origin: center; 
+        display: grid;
+        place-content: center;
+        img {
+                width: 14px;
+                height: 14px;
+        }
+      }
+  
+      &:hover {
+        // border-color: rgba(250,129,47,0.6);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+        // transform: translateY(-1px);
+      }
+    }
+  
+    &__dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-radius: 0 0 12px 12px;
+      margin: 0;
+      list-style: none;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.14);
+      border: 1px solid rgba(0,0,0,0.06);
+      max-height: 220px;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: all 0.18s ease;
+      z-index: 30;
+    }
+  
+    &__option {
+      padding: 9px 12px;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      height: 45px;
+
+      &:hover {
+        background: rgba(250,129,47,0.06);
+        color: #FA812F;
+      }
+  
+      &.active {
+        background: rgba(250,129,47,0.12);
+        color: #FA812F;
+        font-weight: 600;
+      }
+    }
+  
+    &.open {
+      .tf-select__dropdown {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+  
+      .tf-select__trigger .tf-select__icon {
+        transform: rotate(180deg);
+      }
+    }
+  
+    @media (max-width: 480px) {
+      max-width: 100%;
+      &__trigger {
+        padding: 9px 10px;
+      }
+    }
+}
+
+.tf-select.disabled {
+  opacity: 0.6;
+
+  .tf-select__trigger {
+    cursor: not-allowed;
+  }
+}
+  

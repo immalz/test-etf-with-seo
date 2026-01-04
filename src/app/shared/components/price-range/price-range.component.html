@@ -1,0 +1,21 @@
+<div class="wrapper">
+    <div class="slider">
+      <div #progress class="progress"></div>
+    </div>
+    <div class="range-input">
+      <input #rangeMin type="range" class="range-min" min="0" max="5000" [value]="minPrice" step="50" (input)="onRangeChange()">
+      <input #rangeMax type="range" class="range-max" min="0" max="5000" [value]="maxPrice" step="50" (input)="onRangeChange()">
+    </div>
+    <div class="price-input">
+      <div class="field">
+        <span>Min</span>
+        <input #inputMin type="number" class="input-min" [value]="minPrice" (input)="onInputChange()" min="0" max="5000" step="50">
+      </div>
+      <div class="separator">-</div>
+      <div class="field">
+        <span>Max</span>
+        <input #inputMax type="number" class="input-max" [value]="maxPrice" (input)="onInputChange()" min="0" max="5000" step="50">
+      </div>
+    </div>
+  </div>
+  

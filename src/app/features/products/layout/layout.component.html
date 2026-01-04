@@ -1,0 +1,30 @@
+<main class="product-list">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" [class.open]="filtersOpen()">
+      <app-product-filter/>
+    </aside>
+  
+    <!-- CONTENT -->
+    <section class="products">
+      <header class="products__header">
+        <ng-content select="[products-header]"></ng-content>
+  
+        <!-- Toggle mobile -->
+        <button class="filters-toggle" (click)="toggleFilters()">
+          <img src="assets/icons/filter.png" alt="icono de filtros">
+        </button>
+      </header>
+  
+      <router-outlet />
+    </section>
+  
+    <!-- OVERLAY MOBILE -->
+    <div
+      class="overlay"
+      [class.active]="filtersOpen()"
+      (click)="closeFilters()">
+    </div>
+  
+  </main>
+  

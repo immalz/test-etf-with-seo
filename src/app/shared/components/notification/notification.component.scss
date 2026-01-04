@@ -1,0 +1,129 @@
+.toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  width: 320px;
+  min-height: 70px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-left: 12px solid var(--toast-border, #333);
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: hidden;
+
+  /* ✨ transición general */
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeIn 0.4s ease forwards;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease,
+    margin 0.4s ease,
+    height 0.4s ease 0.2s; /* 👈 el colapso se retrasa 0.2s */
+}
+
+/* 🔁 Salida */
+.toast.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+  opacity: 0;
+  transform: translateX(20px);
+  height: 0;
+  margin: 0;
+  /* ❌ ya no tocamos el padding */
+}
+
+/* 🎯 Transición de reacomodo */
+.toast-container .toast {
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease,
+    margin 0.4s ease,
+    height 0.4s ease;
+}
+
+/* 🔹 Icono y contenido */
+.toast .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-right: 12px;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: var(--toast-border, #333); /* ✅ restaura el círculo */
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+
+.toast .content {
+  flex: 1;
+  transition: opacity 0.3s ease;
+}
+
+.toast.fade-out .content {
+  opacity: 0; /* 👈 contenido se desvanece, no se comprime */
+}
+
+.toast h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.toast p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.toast .close {
+  font-size: 18px;
+  color: #aaa;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* 🎨 Colores */
+.toast.success { --toast-border: #22c55e; }
+.toast.error   { --toast-border: #ef4444; }
+.toast.info    { --toast-border: #3b82f6; }
+.toast.warning { --toast-border: #f59e0b; }
+
+/* 🔸 Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}

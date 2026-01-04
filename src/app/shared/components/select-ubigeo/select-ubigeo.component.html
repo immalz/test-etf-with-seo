@@ -1,0 +1,27 @@
+<div class="tf-select" [class.open]="isOpen" [class.disabled]="disabled">
+  <button
+    type="button"
+    class="tf-select__trigger"
+    (click)="toggle($event)"
+    [disabled]="disabled"
+  >
+    <span class="tf-select__value">
+      {{ selected?.label || effectivePlaceholder }}
+    </span>
+
+    <span class="tf-select__icon">
+      <img src="assets/icons/arrow-down.webp" alt="">
+    </span>
+  </button>
+
+  <ul class="tf-select__dropdown" *ngIf="isOpen && !disabled">
+    <li
+      *ngFor="let option of options"
+      class="tf-select__option"
+      [class.active]="option.value === selected?.value"
+      (click)="select(option, $event)"
+    >
+      {{ option.label }}
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,34 @@
+<nav class="breadcrumbs" [attr.aria-label]="ariaLabel" *ngIf="items?.length || showHome">
+    <ol class="breadcrumbs__list">
+      <ng-container *ngIf="showHome">
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" [routerLink]="homeUrl">
+            {{ homeLabel }}
+          </a>
+        </li>
+        <li class="breadcrumbs__sep" aria-hidden="true">›</li>
+      </ng-container>
+  
+      <ng-container *ngFor="let item of items; let last = last">
+        <li
+          class="breadcrumbs__item"
+          [attr.aria-current]="last ? 'page' : null"
+        >
+          <ng-container *ngIf="!last && item.url; else current">
+            <a class="breadcrumbs__link" [routerLink]="item.url">
+              {{ item.label }}
+            </a>
+          </ng-container>
+  
+          <ng-template #current>
+            <span class="breadcrumbs__current">
+              {{ item.label }}
+            </span>
+          </ng-template>
+        </li>
+  
+        <li class="breadcrumbs__sep" aria-hidden="true" *ngIf="!last">›</li>
+      </ng-container>
+    </ol>
+  </nav>
+  

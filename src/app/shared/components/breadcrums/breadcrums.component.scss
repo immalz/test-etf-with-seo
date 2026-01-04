@@ -1,0 +1,47 @@
+.breadcrumbs {
+    width: 100%;
+    font-size: 14px;
+    color: rgba(18, 22, 28, 0.65);
+    margin: 2rem 0 0 1rem;
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+  
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+  
+    &__item {
+      display: inline-flex;
+      align-items: center;
+    }
+  
+    &__link {
+      color: rgba(18, 22, 28, 0.65);
+      text-decoration: none;
+    //   font-weight: 600;
+  
+      transition: color 120ms ease;
+  
+      &:hover {
+        color: #ff7a1a;
+        text-decoration: underline;
+      }
+    }
+  
+    &__sep {
+      color: rgba(18, 22, 28, 0.35);
+      font-weight: 500;
+      user-select: none;
+    }
+  
+    &__current {
+      color: rgba(18, 22, 28, 0.9);
+      font-weight: 500;
+    }
+  }
+  

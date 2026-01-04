@@ -1,0 +1,23 @@
+<div class="product-card" (click)="goToDetail()">
+
+    <span class="category-pill">
+      {{ data.categories?.name }}
+    </span>
+  
+    <div class="image-container">
+      <img
+        [src]="data.product_images?.[0]?.url"
+        [alt]="data.name"
+        loading="lazy"
+      />
+    </div>
+  
+    <div class="info">
+      <span class="brand">{{ data.brand }}</span>
+      <h3 class="name">{{ data.name | truncate: 30 }}</h3>
+      <p class="price">S/{{ data.price }}</p>
+    </div>
+    
+    <button class="buy-btn">Ver detalle</button>
+  </div>
+  

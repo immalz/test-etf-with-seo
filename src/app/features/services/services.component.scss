@@ -1,0 +1,226 @@
+// Variables básicas (ajusta a tu paleta actual)
+$color-accent: #ff7b00;
+$color-text: #222;
+$color-muted: #666;
+$color-line: #eaeaea;
+$color-bg: #fff;
+$radius: 16px;
+$shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+.services {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem;
+
+  &__hero {
+    background: linear-gradient(180deg, #fff7f0, #ffffff);
+    border-radius: $radius;
+    padding: 2.5rem 1.5rem;
+    margin: 1rem 0 1.5rem;
+    text-align: center;
+    box-shadow: $shadow;
+  }
+
+  &__hero-content {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+    color: $color-text;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: $color-muted;
+    line-height: 1.6;
+  }
+
+  &__highlights {
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__badge {
+    font-size: 0.9rem;
+    color: $color-text;
+    background: #fff6ee;
+    border: 1px solid #ffe1c8;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// Card de servicio
+.service-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1rem;
+  background: $color-bg;
+  border: 1px solid $color-line;
+  border-radius: $radius;
+  overflow: clip;
+  box-shadow: $shadow;
+  align-items: stretch;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__media {
+    position: relative;
+    min-height: 240px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    width: 100%;
+
+    // reserva espacio antes de cargar CSS
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &__img {
+    border-radius: 0; // ya está dentro de contenedor con overflow
+  }
+
+  &:hover &__media img {
+    transform: scale(1.03);
+  }
+
+  &__body {
+    padding: 1rem 1.25rem;
+    display: grid;
+    align-content: center;
+    gap: 0.6rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.4rem;
+    color: $color-text;
+    font-weight: 800;
+  }
+
+  &__text {
+    margin: 0;
+    color: $color-muted;
+    line-height: 1.6;
+  }
+
+  &__features {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: $color-text;
+      margin: 0.25rem 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.55rem;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: $color-accent;
+      }
+    }
+  }
+
+  &__cta {
+    margin-top: 0.5rem;
+    align-self: start;
+    display: inline-block;
+    background: $color-accent;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(255, 123, 0, 0.35);
+    }
+  }
+
+  // Modificadores por servicio (si necesitas acentos distintos)
+  &--print3d {}
+  &--model3d {}
+  &--repair {}
+  &--paint {}
+  &--store {}
+}
+
+// CTA final
+.services-cta {
+  margin: 2rem 0 1rem;
+  text-align: center;
+  background: #222831;
+  color: #fff;
+  padding: 2rem 1.25rem;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+    font-weight: 800;
+  }
+
+  &__text {
+    margin: 0 0 1rem;
+    color: #e8e8e8;
+  }
+
+  &__btn {
+    display: inline-block;
+    background: $color-accent;
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 0.8rem 1.1rem;
+    border-radius: 10px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(255, 123, 0, 0.35);
+    }
+  }
+}

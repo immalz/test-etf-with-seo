@@ -1,0 +1,33 @@
+<main class="filters">
+    <p class="filters--reset">
+        <img src="assets/icons/reset.png" alt="icono para resetear filtros">
+        Resetear filtros
+    </p>
+    <div class="filters__section">
+      <h3>Ordenar por</h3>
+      <app-select
+        [options]="sortOptions"
+        [selected]="selectedOption"
+        placeholder="Ordenar por"
+        (changed)="onSortChange($event)"
+      ></app-select>
+    </div>
+    <div class="filters__section">
+      <h3>Precio</h3>
+      <app-price-range></app-price-range>
+    </div>
+    @for (section of filters; track $index) {
+        <div class="filters__section">
+          <div class="filter-title">
+            <h3>
+                {{ section.title }}
+            </h3>
+          </div>
+          <div class="filter-options">
+            <div *ngFor="let option of section.options">
+              <app-checkbox [checked]="false"></app-checkbox>
+            </div>
+          </div>
+        </div>
+    }
+  </main>

@@ -1,0 +1,8 @@
+.home-about{
+    max-width:1200px; margin:0 auto 2rem; padding:0 1rem;
+    &__card{ background:linear-gradient(180deg,#fff7f0,#fff); border:1px solid #ffe1c8; border-radius:16px; padding:1.25rem; text-align:center; }
+    &__title{ margin:0 0 .4rem; font-weight:800; }
+    &__text{ margin:0 0 .8rem; color:#555; }
+    &__btn{ display:inline-block; background:#ff7b00; color:#fff; text-decoration:none; padding:.75rem 1rem; border-radius:10px; font-weight:700; }
+  }
+  

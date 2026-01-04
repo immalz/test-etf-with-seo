@@ -1,0 +1,126 @@
+.product-card {
+  width: 100%;
+  border-radius: 20px;
+  background: #fff;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  position: relative;
+  min-height: 308.5px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  transition: transform 180ms ease, box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+  }
+
+  /* CATEGORY PILL */
+  .category-pill {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: #222831d5;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+    z-index: 2;
+
+    text-transform: capitalize;
+  }
+
+  /* IMAGE */
+  .image-container {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 300ms ease;
+    }
+  }
+
+  &:hover .image-container img {
+    transform: scale(1.06);
+  }
+
+  /* INFO */
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 52px;
+    color: #222831;
+    .brand {
+      font-size: 11px;
+      color: #7a7a7a;
+      line-height: 1.2;
+    }
+
+    .name {
+      font-size: 13px;          // antes 16
+      font-weight: 600;
+      margin: 0;
+      color: #222831;
+      line-height: 1.2;
+
+      display: -webkit-box;     // clamp 2 líneas
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price {
+      font-size: 14px;          // antes 18
+      font-weight: 700;
+      color: #222831;
+      margin: 2px 0 0;
+    }
+  }
+
+  /* sube tamaños en pantallas más grandes */
+  @media (min-width: 768px) {
+    .info {
+      min-height: 64px;
+      .name { font-size: 16px; }
+      .price { font-size: 18px; }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .image-container {
+      height: 150px;
+      border-radius: 10px;
+    }
+  }
+
+  /* BUTTON */
+  .buy-btn {
+    margin-top: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #222831;
+    color: #fff;
+    font-size: 15px;
+    height: 40px;
+    font-weight: 500;
+    transition: background 200ms ease, transform 120ms ease;
+
+    &:hover {
+      // background: #000;
+      transform: scale(1.03);
+    }
+  }
+}

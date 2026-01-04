@@ -1,0 +1,64 @@
+<div class="dd" [class.dd--open]="open()" [class.dd--right]="align === 'right'">
+    <button
+      type="button"
+      class="dd__trigger"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+    >
+      <span class="dd__trigger-text">{{ label }}</span>
+      <span class="dd__chev">▾</span>
+    </button>
+  
+    @if (open()) {
+      <div class="dd__panel" role="menu" (pointerleave)="onPanelLeave($event)">
+        <ul class="dd__list">
+          @for (item of items; track item.label; let i = $index) {
+            <li
+              class="dd__item"
+              [class.dd__item--has-children]="!!item.children?.length"
+              (pointerenter)="setActive(i)"
+              (pointerleave)="onItemLeave($event)"
+            >
+              @if (!item.children?.length) {
+                <a
+                  class="dd__link"
+                  [class.dd__link--disabled]="item.disabled"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  (click)="item.disabled ? $event.preventDefault() : close()"
+                >
+                  {{ item.label }}
+                </a>
+              } @else {
+                <button type="button" class="dd__row" (click)="setActive(i)">
+                  <span class="dd__row-text">{{ item.label }}</span>
+                  <span class="dd__arrow">›</span>
+                </button>
+  
+                @if (activeIndex() === i) {
+                  <div class="dd__submenu" role="menu">
+                    <ul class="dd__list">
+                      @for (child of item.children; track child.label) {
+                        <li class="dd__item dd__item--child">
+                          <a
+                            class="dd__link"
+                            [class.dd__link--disabled]="child.disabled"
+                            [routerLink]="child.route"
+                            [queryParams]="child.queryParams"
+                            (click)="child.disabled ? $event.preventDefault() : close()"
+                          >
+                            {{ child.label }}
+                          </a>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+  

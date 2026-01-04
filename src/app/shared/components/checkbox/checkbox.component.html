@@ -1,0 +1,13 @@
+<div class="checkbox-wrapper-13">
+    <input
+      #inputEl
+      type="checkbox"
+      [id]="id"
+      [checked]="checked"
+      [disabled]="disabled"
+      (change)="onInputChange($event)"
+    />
+    @if (label) {
+        <label [for]="id">{{ label }}</label>
+    }
+  </div>
